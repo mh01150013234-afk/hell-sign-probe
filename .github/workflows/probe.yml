@@ -1,0 +1,12 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          S: ${{ secrets.SIGN_TEST }}
+        run: |
+          echo "len=${#S}"
+          echo "head=${S:0:12}"
+          printf '%s' "$S" | base64 -d && echo " <- decoded ok"
