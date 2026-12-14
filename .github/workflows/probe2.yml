@@ -1,0 +1,12 @@
+name: probe2
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          S: ${{ secrets.SIGN_TEST2 }}
+        run: |
+          echo "len=${#S}"
+          echo "head=${S:0:12}"
+          printf '%s' "$S" | base64 -d > /tmp/k.pk8 && echo "decoded bytes: $(wc -c < /tmp/k.pk8)"
